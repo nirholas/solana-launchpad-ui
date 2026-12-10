@@ -4,7 +4,7 @@
   "description": "Static token launchpad UI template with mock data. No build step and no runtime dependencies.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": "^22.20.0 || >=24.5.0"
   },
   "scripts": {
     "check": "for f in *.js docs/*.js test/*.js; do node --check \"$f\" || exit 1; done",
