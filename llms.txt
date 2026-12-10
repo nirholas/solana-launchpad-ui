@@ -15,6 +15,7 @@ solana-launchpad-ui is a source-available repository by nirholas (all rights res
 - [Tests](https://github.com/nirholas/solana-launchpad-ui/blob/HEAD/README.md#tests)
 - [Customization](https://github.com/nirholas/solana-launchpad-ui/blob/HEAD/README.md#customization)
 - [Deploying](https://github.com/nirholas/solana-launchpad-ui/blob/HEAD/README.md#deploying)
+- [FAQ](https://github.com/nirholas/solana-launchpad-ui/blob/HEAD/README.md#faq)
 - [License](https://github.com/nirholas/solana-launchpad-ui/blob/HEAD/README.md#license)
 - [Documentation](https://github.com/nirholas/solana-launchpad-ui/blob/HEAD/README.md#documentation)
 - [AGENTS.md](https://github.com/nirholas/solana-launchpad-ui/blob/HEAD/AGENTS.md): guidance for coding agents

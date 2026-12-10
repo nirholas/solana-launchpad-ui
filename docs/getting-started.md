@@ -14,7 +14,7 @@ Open the URL `serve` prints. The pages load ES modules, which browsers do not al
 
 ## Check it
 
-Node 20 or later, with nothing to install:
+Node.js `^22.20.0 || >=24.5.0` (the `engines` range in `package.json`), with nothing to install:
 
 ```bash
 npm run check   # syntax-check every JavaScript file

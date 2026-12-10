@@ -3,11 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>solana-launchpad-ui documentation</title>
+<title>solana-launchpad-ui documentation: static Solana launchpad UI template</title>
 <meta name="description" content="Static UI template for a Solana token launchpad: four pages, a bonding-curve trade quote and mock data. No build step, no dependencies, no blockchain connection.">
-<meta property="og:title" content="solana-launchpad-ui documentation">
-<meta property="og:description" content="Static UI template for a Solana token launchpad with mock data and a tested bonding-curve module.">
+<link rel="canonical" href="https://nirholas.github.io/solana-launchpad-ui/docs/">
+<meta property="og:site_name" content="Solana Launchpad UI">
+<meta property="og:title" content="solana-launchpad-ui documentation: static Solana launchpad UI template">
+<meta property="og:description" content="Static UI template for a Solana token launchpad: four pages, a bonding-curve trade quote and mock data. No build step, no dependencies, no blockchain connection.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://nirholas.github.io/solana-launchpad-ui/docs/">
+<meta property="og:image" content="https://nirholas.github.io/solana-launchpad-ui/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Solana Launchpad UI: static token launchpad template, mock data only">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="solana-launchpad-ui documentation: static Solana launchpad UI template">
+<meta name="twitter:description" content="Static UI template for a Solana token launchpad: four pages, a bonding-curve trade quote and mock data. No build step, no dependencies, no blockchain connection.">
+<meta name="twitter:image" content="https://nirholas.github.io/solana-launchpad-ui/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Solana Launchpad UI", "description": "Static UI template for a Solana token launchpad in the style of pump.fun: four pages, a constant-product bonding-curve trade quote and mock data. No build step, no dependencies, no blockchain connection.", "url": "https://nirholas.github.io/solana-launchpad-ui/docs/", "codeRepository": "https://github.com/nirholas/solana-launchpad-ui", "programmingLanguage": ["JavaScript", "HTML", "CSS"], "author": {"@type": "Person", "name": "nirholas", "url": "https://github.com/nirholas"}}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>&#128230;</text></svg>">
 <link rel="stylesheet" href="docs.css">
 </head>
@@ -41,7 +53,7 @@
   <p class="sub">The pages load ES modules, which browsers refuse over <code>file://</code>, so serve the folder over HTTP.</p>
   <div class="install"><code>npx serve .</code><button class="copy" type="button">Copy</button></div>
   <p>Or, with Python: <code>python3 -m http.server 8000</code>, then open <code>http://localhost:8000</code>.</p>
-  <p>To run the checks (Node 20 or later, nothing to install):</p>
+  <p>To run the checks (Node.js 22.20 or 24.5 and newer, per <code>engines</code>; nothing to install):</p>
   <div class="install"><code>npm run check &amp;&amp; npm test</code><button class="copy" type="button">Copy</button></div>
 </section>
 

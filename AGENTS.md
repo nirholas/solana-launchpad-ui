@@ -8,8 +8,8 @@ Token launchpad UI template inspired by pump.fun: dark theme, bonding curves, tr
 
 - Homepage: https://nirholas.github.io/solana-launchpad-ui/
 - Source: https://github.com/nirholas/solana-launchpad-ui
-- Primary language: HTML
-- License: Other (see the LICENSE file)
+- Primary language: JavaScript (with HTML and CSS)
+- License: all rights reserved (see the LICENSE file)
 
 ## Repository layout
 
@@ -34,7 +34,7 @@ Token launchpad UI template inspired by pump.fun: dark theme, bonding curves, tr
 - `npm run check`: `node --check` on every script.
 - `npm test`: curve math, formatting, quotes, page structure, CSP and contrast tests.
 
-Both must pass before committing; CI runs them on Node 20, 22 and 24.
+Both must pass before committing; CI runs them on Node 22 and 24 (`.github/workflows/ci.yml`).
 
 ## Conventions
 

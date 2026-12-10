@@ -1,13 +1,8 @@
-# Solana Launchpad UI — Design Template
+# Solana Launchpad UI
 
-<!-- three.ws:badges -->
-[![GitHub stars](https://img.shields.io/github/stars/nirholas/solana-launchpad-ui?style=flat&logo=github)](https://github.com/nirholas/solana-launchpad-ui/stargazers) [![Last commit](https://img.shields.io/github/last-commit/nirholas/solana-launchpad-ui?style=flat)](https://github.com/nirholas/solana-launchpad-ui/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/solana-launchpad-ui/pulls) [![AI agent friendly](https://img.shields.io/badge/AI%20agents-AGENTS.md%20%2B%20llms.txt-6d5dfc?style=flat)](https://github.com/nirholas/solana-launchpad-ui/blob/HEAD/AGENTS.md)
-<!-- /three.ws:badges -->
+> **Purpose:** Static UI design template in the style of pump.fun: mock data only, no blockchain integration. Not affiliated with pump.fun.
 
-
-> **Purpose:** Static UI design template in the style of pump.fun — mock data only, no blockchain integration. Not affiliated with pump.fun.
-
-A Solana token launchpad front end in plain HTML, CSS and ES modules. **No blockchain functionality**: no wallet connection, no RPC calls, no transactions. Every token, price, trade and profile is mock data, and every page says so in a visible notice.
+Solana Launchpad UI is a static Solana token launchpad front end in plain HTML, CSS and ES modules. **No blockchain functionality**: no wallet connection, no RPC calls, no transactions. Every token, price, trade and profile is mock data, and every page says so in a visible notice.
 
 ## Pages
 
@@ -20,7 +15,7 @@ A Solana token launchpad front end in plain HTML, CSS and ES modules. **No block
 
 ## Live Demo
 
-[solana-launchpad-ui.vercel.app](https://solana-launchpad-ui.vercel.app) (verified serving 2026-07-30). Source: [github.com/nirholas/solana-launchpad-ui](https://github.com/nirholas/solana-launchpad-ui).
+[nirholas.github.io/solana-launchpad-ui](https://nirholas.github.io/solana-launchpad-ui/) (GitHub Pages, which cannot send the Content-Security-Policy header) and [solana-launchpad-ui.vercel.app](https://solana-launchpad-ui.vercel.app) (Vercel, which applies `vercel.json`). Both load as of 2026-12-10. Source: [github.com/nirholas/solana-launchpad-ui](https://github.com/nirholas/solana-launchpad-ui).
 
 ## Running Locally
 
@@ -34,20 +29,20 @@ python3 -m http.server 8000
 
 ## Features
 
-- **Dark theme** with neon green accent (PumpFun-style)
-- **Responsive layout** — desktop-first with breakpoints at 1024/768/480px, checked down to 375px wide
-- **Bonding-curve trade quotes** — `curve.js` implements the constant-product curve (30 SOL / 1,073,000,000 token virtual reserves, 1% fee); the trade panel shows tokens or SOL out, minimum after slippage, fee and price impact
-- **Consistent mock figures** — card market caps follow each card's curve progress, and the featured token's price, market cap and trades are recomputed from the curve in tests
-- **Activity ticker** — randomly generated mock activity, pausable, and still under `prefers-reduced-motion`
-- **Token card grid** — bonding curve progress bars, market cap, change %, with each card a single keyboard stop
-- **King of the Hill** — highlighted banner for the featured token
-- **Search** — the header search filters the board by name or ticker from any page
-- **Trading UI** — buy/sell toggle, quick amounts (SOL presets or % of balance), slippage display
-- **SVG price chart** — static illustrative line chart with timeframe buttons
-- **Thread, trades and holders** — tabbed panel using the WAI-ARIA tabs pattern
-- **Accessible** — WCAG AA colour contrast, visible focus, skip links, labelled controls, landmarks and headings
-- **CSP-ready** — no inline scripts, handlers or style attributes; `vercel.json` sends a strict Content-Security-Policy
-- **Skeleton loading** — shimmer effect CSS class (`.skeleton`) available
+- **Dark theme** with neon green accent (pump.fun style)
+- **Responsive layout** desktop-first with breakpoints at 1024/768/480px, checked down to 375px wide
+- **Bonding-curve trade quotes**: `curve.js` implements the constant-product curve (30 SOL / 1,073,000,000 token virtual reserves, 1% fee); the trade panel shows tokens or SOL out, minimum after slippage, fee and price impact
+- **Consistent mock figures**: card market caps follow each card's curve progress, and the featured token's price, market cap and trades are recomputed from the curve in tests
+- **Activity ticker**: randomly generated mock activity, pausable, and still under `prefers-reduced-motion`
+- **Token card grid**: bonding curve progress bars, market cap, change %, with each card a single keyboard stop
+- **King of the Hill**: highlighted banner for the featured token
+- **Search**: the header search filters the board by name or ticker from any page
+- **Trading UI**: buy/sell toggle, quick amounts (SOL presets or % of balance), slippage display
+- **SVG price chart**: static illustrative line chart with timeframe buttons
+- **Thread, trades and holders**: tabbed panel using the WAI-ARIA tabs pattern
+- **Accessible**: WCAG AA colour contrast, visible focus, skip links, labelled controls, landmarks and headings
+- **CSP-ready**: no inline scripts, handlers or style attributes; `vercel.json` sends a strict Content-Security-Policy
+- **Skeleton loading**: shimmer effect CSS class (`.skeleton`) available
 
 ## Project layout
 
@@ -66,14 +61,14 @@ python3 -m http.server 8000
 
 ## Tests
 
-Node 20 or later; nothing to install.
+Node.js `^22.20.0 || >=24.5.0` (the `engines` range in `package.json`); nothing to install.
 
 ```bash
 npm run check   # node --check on every script
 npm test        # curve math, formatting, quotes, page structure, CSP, contrast
 ```
 
-CI runs both on Node 20, 22 and 24.
+`.github/workflows/ci.yml` runs both on Node 22 and 24.
 
 ## Customization
 
@@ -99,7 +94,7 @@ vercel
 # Netlify (ignores vercel.json; copy the headers into netlify.toml)
 netlify deploy --dir=.
 
-# GitHub Pages — enable Pages for this repository (cannot send the CSP header)
+# GitHub Pages: enable Pages for this repository (cannot send the CSP header)
 ```
 
 Keep scripts in files and markup free of inline handlers and `style` attributes, or the Content-Security-Policy will block them.
@@ -116,32 +111,40 @@ Full documentation site: **https://nirholas.github.io/solana-launchpad-ui/**
 - [Getting started](docs/getting-started.md) covers install and first run.
 - [Examples](docs/examples.md) has copy-paste snippets.
 
-## Star History
+## FAQ
 
-[![Star History Chart](https://api.star-history.com/svg?repos=nirholas/solana-launchpad-ui&type=Date)](https://www.star-history.com/#nirholas/solana-launchpad-ui&Date)
+### Is this a working launchpad? Can I launch a token with it?
 
-<!-- three.ws:growth -->
-## Support the project
+No. It is a static front end with mock data. There is no wallet connection, no RPC call and no transaction, and each page carries a visible notice saying so.
 
-If solana-launchpad-ui saves you time, **[star it on GitHub](https://github.com/nirholas/solana-launchpad-ui)**. Stars are how other developers and AI agents find the repositories worth trusting, and they cost you one click.
+### Is it affiliated with pump.fun?
 
-Know someone who would use it? [Post on X](https://twitter.com/intent/tweet?text=solana-launchpad-ui%3A%20Token%20launchpad%20UI%20template%20inspired%20by%20pump.fun%3A%20dark%20theme%2C%20bonding%20curves%2C%20trading%20panel%2C%204&url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fsolana-launchpad-ui) · [Share on Bluesky](https://bsky.app/intent/compose?text=solana-launchpad-ui%3A%20Token%20launchpad%20UI%20template%20inspired%20by%20pump.fun%3A%20dark%20theme%2C%20bonding%20curves%2C%20trading%20panel%2C%204%20https%3A%2F%2Fgithub.com%2Fnirholas%2Fsolana-launchpad-ui) · [Share on LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fsolana-launchpad-ui) · [Submit to Hacker News](https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Fnirholas%2Fsolana-launchpad-ui&t=solana-launchpad-ui%3A%20Token%20launchpad%20UI%20template%20inspired%20by%20pump.fun%3A%20dark%20theme%2C%20bonding%20curves%2C%20trading%20panel%2C%204) · [Share on Reddit](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fsolana-launchpad-ui&title=solana-launchpad-ui%3A%20Token%20launchpad%20UI%20template%20inspired%20by%20pump.fun%3A%20dark%20theme%2C%20bonding%20curves%2C%20trading%20panel%2C%204)
+No. It imitates the look and the bonding-curve idea of a pump.fun-style launchpad and is not affiliated with pump.fun.
 
-## Built for AI agents too
+### What bonding curve does it use?
 
-Coding agents and LLM tooling can read this repo directly: [AGENTS.md](./AGENTS.md), [llms.txt](./llms.txt), [llms-full.txt](./llms-full.txt). Point an agent at `https://github.com/nirholas/solana-launchpad-ui` and it has the context it needs.
+`curve.js` implements a constant-product curve in BigInt base units: 30 SOL and 1,073,000,000 tokens of virtual reserves and a 1% fee. The trade panel quotes tokens or SOL out, the minimum after slippage, the fee and the price impact. It illustrates the formula and is not a client for any deployed program.
+
+### How do I run it locally?
+
+Serve the folder over HTTP, because browsers block ES modules on `file://`: `npx serve .` or `python3 -m http.server 8000`.
+
+### What does it need to build?
+
+Nothing. There is no build step and there are no dependencies. `npm run check` and `npm test` need Node.js `^22.20.0 || >=24.5.0`.
+
+### How do I connect real data or a wallet?
+
+The template does not do that. Replace `mock-data.js` with your own source and add the wallet and RPC code yourself; the Content-Security-Policy in `vercel.json` only allows scripts and connections from the site itself, so you will need to widen it.
+
+### Can I reuse it?
+
+Not without permission. The [LICENSE](LICENSE) is all rights reserved: this is a design template, not an open-source project.
 
 ## More from the same author
 
-- [All repositories by nirholas](https://github.com/nirholas/nirholas#readme): the full catalog, grouped by topic
+- [All repositories by nirholas](https://github.com/nirholas/nirholas#readme)
 - [three.ws](https://three.ws): the platform for 3D AI agents with Solana wallets, a skill marketplace and x402 payments
-- Questions or ideas: [open an issue](https://github.com/nirholas/solana-launchpad-ui/issues) or [start a discussion](https://github.com/nirholas/solana-launchpad-ui/discussions)
-
-## Contributors
-
-[![Contributors](https://contrib.rocks/image?repo=nirholas/solana-launchpad-ui)](https://github.com/nirholas/solana-launchpad-ui/graphs/contributors)
-
-<!-- /three.ws:growth -->
 
 <!-- nirholas:watermark -->
 

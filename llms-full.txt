@@ -2,11 +2,11 @@
 
 > Token launchpad UI template inspired by pump.fun: dark theme, bonding curves, trading panel, 4 pages, pure HTML/CSS/JS, no dependencies.
 
-# Solana Launchpad UI: Design Template
+# Solana Launchpad UI
 
 > **Purpose:** Static UI design template in the style of pump.fun: mock data only, no blockchain integration. Not affiliated with pump.fun.
 
-A Solana token launchpad front end in plain HTML, CSS and ES modules. **No blockchain functionality**: no wallet connection, no RPC calls, no transactions. Every token, price, trade and profile is mock data, and every page says so in a visible notice.
+Solana Launchpad UI is a static Solana token launchpad front end in plain HTML, CSS and ES modules. **No blockchain functionality**: no wallet connection, no RPC calls, no transactions. Every token, price, trade and profile is mock data, and every page says so in a visible notice.
 
 ## Pages
 
@@ -19,7 +19,7 @@ A Solana token launchpad front end in plain HTML, CSS and ES modules. **No block
 
 ## Live Demo
 
-[solana-launchpad-ui.vercel.app](https://solana-launchpad-ui.vercel.app) (verified serving 2026-07-30). Source: [github.com/nirholas/solana-launchpad-ui](https://github.com/nirholas/solana-launchpad-ui).
+[nirholas.github.io/solana-launchpad-ui](https://nirholas.github.io/solana-launchpad-ui/) (GitHub Pages, which cannot send the Content-Security-Policy header) and [solana-launchpad-ui.vercel.app](https://solana-launchpad-ui.vercel.app) (Vercel, which applies `vercel.json`). Both load as of 2026-12-10. Source: [github.com/nirholas/solana-launchpad-ui](https://github.com/nirholas/solana-launchpad-ui).
 
 ## Running Locally
 
@@ -33,8 +33,8 @@ python3 -m http.server 8000
 
 ## Features
 
-- **Dark theme** with neon green accent (PumpFun-style)
-- **Responsive layout**: desktop-first with breakpoints at 1024/768/480px, checked down to 375px wide
+- **Dark theme** with neon green accent (pump.fun style)
+- **Responsive layout** desktop-first with breakpoints at 1024/768/480px, checked down to 375px wide
 - **Bonding-curve trade quotes**: `curve.js` implements the constant-product curve (30 SOL / 1,073,000,000 token virtual reserves, 1% fee); the trade panel shows tokens or SOL out, minimum after slippage, fee and price impact
 - **Consistent mock figures**: card market caps follow each card's curve progress, and the featured token's price, market cap and trades are recomputed from the curve in tests
 - **Activity ticker**: randomly generated mock activity, pausable, and still under `prefers-reduced-motion`
@@ -65,14 +65,14 @@ python3 -m http.server 8000
 
 ## Tests
 
-Node 20 or later; nothing to install.
+Node.js `^22.20.0 || >=24.5.0` (the `engines` range in `package.json`); nothing to install.
 
 ```bash
 npm run check   # node --check on every script
 npm test        # curve math, formatting, quotes, page structure, CSP, contrast
 ```
 
-CI runs both on Node 20, 22 and 24.
+`.github/workflows/ci.yml` runs both on Node 22 and 24.
 
 ## Customization
 
@@ -115,6 +115,37 @@ Full documentation site: **https://nirholas.github.io/solana-launchpad-ui/**
 - [Getting started](docs/getting-started.md) covers install and first run.
 - [Examples](docs/examples.md) has copy-paste snippets.
 
-## Star History
+## FAQ
 
-[![Star History Chart](https://api.star-history.com/svg?repos=nirholas/solana-launchpad-ui&type=Date)](https://www.star-history.com/#nirholas/solana-launchpad-ui&Date)
+### Is this a working launchpad? Can I launch a token with it?
+
+No. It is a static front end with mock data. There is no wallet connection, no RPC call and no transaction, and each page carries a visible notice saying so.
+
+### Is it affiliated with pump.fun?
+
+No. It imitates the look and the bonding-curve idea of a pump.fun-style launchpad and is not affiliated with pump.fun.
+
+### What bonding curve does it use?
+
+`curve.js` implements a constant-product curve in BigInt base units: 30 SOL and 1,073,000,000 tokens of virtual reserves and a 1% fee. The trade panel quotes tokens or SOL out, the minimum after slippage, the fee and the price impact. It illustrates the formula and is not a client for any deployed program.
+
+### How do I run it locally?
+
+Serve the folder over HTTP, because browsers block ES modules on `file://`: `npx serve .` or `python3 -m http.server 8000`.
+
+### What does it need to build?
+
+Nothing. There is no build step and there are no dependencies. `npm run check` and `npm test` need Node.js `^22.20.0 || >=24.5.0`.
+
+### How do I connect real data or a wallet?
+
+The template does not do that. Replace `mock-data.js` with your own source and add the wallet and RPC code yourself; the Content-Security-Policy in `vercel.json` only allows scripts and connections from the site itself, so you will need to widen it.
+
+### Can I reuse it?
+
+Not without permission. The [LICENSE](LICENSE) is all rights reserved: this is a design template, not an open-source project.
+
+## More from the same author
+
+- [All repositories by nirholas](https://github.com/nirholas/nirholas#readme)
+- [three.ws](https://three.ws): the platform for 3D AI agents with Solana wallets, a skill marketplace and x402 payments

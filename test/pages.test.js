@@ -44,7 +44,7 @@ for (const page of ALL_PAGES) {
 
   test(`${page}: CSP-friendly markup (no inline scripts, handlers or style attributes)`, () => {
     assert.doesNotMatch(html, /\son[a-z]+\s*=/i);
-    assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/);
+    assert.doesNotMatch(html, /<script(?![^>]*(?:\bsrc=|type="application\/ld\+json"))[^>]*>/);
     assert.doesNotMatch(html, /<style\b/);
     assert.doesNotMatch(html, /\sstyle="/);
     assert.doesNotMatch(html, /href="javascript:/i);
@@ -128,6 +128,55 @@ test('every element app.js looks up exists on the page that uses it', () => {
   }
 });
 
+const SITE = 'https://nirholas.github.io/solana-launchpad-ui/';
+const SEARCH_PAGES = {
+  'index.html': SITE,
+  'create.html': `${SITE}create.html`,
+  'token.html': `${SITE}token.html`,
+  'profile.html': `${SITE}profile.html`,
+  'docs/index.html': `${SITE}docs/`,
+};
+
+for (const [page, url] of Object.entries(SEARCH_PAGES)) {
+  test(`${page}: canonical link, Open Graph and Twitter tags`, () => {
+    const html = read(page);
+    assert.ok(html.includes(`<link rel="canonical" href="${url}">`), 'canonical');
+    for (const property of ['og:title', 'og:description', 'og:type', 'og:url', 'og:image', 'og:site_name']) {
+      assert.match(html, new RegExp(`<meta property="${property}" content="[^"]+">`), property);
+    }
+    assert.ok(html.includes(`<meta property="og:url" content="${url}">`), 'og:url matches canonical');
+    assert.ok(html.includes(`<meta property="og:image" content="${SITE}og-image.png">`), 'absolute og:image');
+    assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'), 'twitter:card');
+    assert.match(html, /<meta name="twitter:image" content="https:\/\/[^"]+">/);
+  });
+}
+
+test('og-image.png is a 1200x630 PNG under 1 MB', () => {
+  const png = readFileSync(join(root, 'og-image.png'));
+  assert.equal(png.subarray(1, 4).toString(), 'PNG');
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
+  assert.ok(png.length < 1_000_000);
+});
+
+for (const page of ['index.html', 'docs/index.html']) {
+  test(`${page}: JSON-LD describes the template and parses`, () => {
+    const blocks = [...read(page).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    assert.equal(blocks.length, 1);
+    const data = JSON.parse(blocks[0][1]);
+    assert.equal(data['@context'], 'https://schema.org');
+    assert.equal(data['@type'], 'SoftwareSourceCode');
+    assert.equal(data.codeRepository, 'https://github.com/nirholas/solana-launchpad-ui');
+    assert.equal(data.url, SEARCH_PAGES[page]);
+  });
+}
+
+test('sitemap.xml lists every page and llms.txt links the site', () => {
+  const sitemap = read('sitemap.xml');
+  for (const url of Object.values(SEARCH_PAGES)) assert.ok(sitemap.includes(`<loc>${url}</loc>`), url);
+  assert.match(read('llms.txt'), /nirholas\.github\.io\/solana-launchpad-ui/);
+});
+
 test('no script writes HTML strings into the DOM', () => {
   for (const file of JS_FILES) {
     const code = read(file).replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
@@ -151,7 +200,7 @@ test('vercel.json sends a strict CSP that still allows every origin the pages us
   for (const page of ALL_PAGES) {
     for (const [element, tag] of read(page).matchAll(/<(link|script)\b[^>]*>/g)) {
       const url = (element.match(/(?:href|src)="(https:\/\/[^/"]+)/) || [])[1];
-      if (!url || /rel="preconnect"/.test(element)) continue;
+      if (!url || /rel="(preconnect|canonical)"/.test(element)) continue;
       const directive = tag === 'script' ? 'script-src' : 'style-src';
       assert.ok(csp[directive].includes(url), `${url} in ${directive} (${page})`);
     }
